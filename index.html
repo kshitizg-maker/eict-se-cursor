@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSV Data Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>CSV Data Explorer</h1>
+    <p>Upload your CSV and filter data quickly.</p>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <div class="control-row">
+        <label for="csvFile">CSV File</label>
+        <input id="csvFile" type="file" accept=".csv,text/csv" />
+      </div>
+
+      <div class="control-row">
+        <label for="globalSearch">Search</label>
+        <input id="globalSearch" type="text" placeholder="Search across all columns..." />
+      </div>
+
+      <div class="control-row">
+        <label for="pageSize">Rows per page</label>
+        <select id="pageSize">
+          <option value="10">10</option>
+          <option value="25" selected>25</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+      </div>
+
+      <div class="control-row">
+        <button id="resetFilters" type="button">Reset Filters</button>
+      </div>
+    </section>
+
+    <section class="summary">
+      <div id="summaryText">No data loaded.</div>
+    </section>
+
+    <section id="filtersSection" class="filters hidden">
+      <h2>Column Filters</h2>
+      <div id="filtersContainer"></div>
+    </section>
+
+    <section class="table-wrap">
+      <table id="dataTable">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+      <div id="emptyState" class="empty-state">Load a CSV file to start.</div>
+    </section>
+
+    <section class="pagination">
+      <button id="prevPage" type="button">Previous</button>
+      <span id="pageInfo">Page 0 of 0</span>
+      <button id="nextPage" type="button">Next</button>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
